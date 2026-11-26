@@ -1,0 +1,197 @@
+{
+  "_meta": {
+    "statut": "Vérité terrain établie à la main le 2026-11-26 depuis data/catalogue.json, data/clients.json, data/historique_devis.json et data/regles_commerciales.json, AVANT l'écriture du matcher (voir l'historique git : ce fichier est commité avant src/).",
+    "regles_appliquees": {
+      "equivalents": "Un « groupe » = toutes les références SAP du même produit (même norme, Ø, longueur, matière, finition) chez les 3 fournisseurs ; le conditionnement peut différer d'un fournisseur à l'autre.",
+      "fournisseur": "Parmi le groupe, on ne retient que les références dont le stock Acme couvre TOUTE la quantité demandée (en conditionnements) ; on prend la moins chère PAR PIÈCE (prix ÷ conditionnement) ; à prix égal, le délai fournisseur le plus court ; si aucune référence ne couvre la quantité, délai le plus court. Marque imposée par le client : prioritaire si ses devis passés la révèlent (DEM-02).",
+      "prix": "Marge cible 30 % calculée sur le PRIX DE VENTE (comme les 60 lignes de l'historique : PV = PA ÷ (1 − marge)) ; remise volume −3 pts à partir de 20 cond. sur la ligne, −5 pts à partir de 50 ; urgence explicite < 48 h : +5 pts (milieu de la fourchette 3-8) ; arrondi au centime par ligne. Hypothèse à confirmer avec Acme : la règle écrite dit « 30 % sur le prix d'achat » (PA × 1,30 = 23 % sur PV).",
+      "marc": "Validation Marc si le total HT du devis dépasse 5 000 € OU si la marge d'une ligne passe sous 15 % ; null = non déterminable (dépend d'une information manquante ou d'une décision humaine), non noté.",
+      "decision": "Priorité ROUTAGE HUMAIN > QUESTION AU CLIENT > DEVIS. ROUTAGE : une décision ou une donnée que seul Acme détient manque (prix de marché/tarif habituel, alignement concurrent, conseil technique, client inconnu, produit hors catalogue, question de process). QUESTION : seule une information que le client détient bloque le chiffrage. DEVIS : toutes les lignes sont chiffrables ; une hypothèse non bloquante (ex. écrou hexagonal par défaut) est signalée mais ne bloque pas.",
+      "validite": "30 jours ; 60 jours pour une collectivité.",
+      "quantites": "boîte = conditionnement du catalogue ; « N pièces » = N ÷ conditionnement du groupe retenu.",
+      "etiquettes_manquants": ["QUANTITE", "MATIERE", "DIMENSION", "TYPE", "CLIENT", "PRIX_REFERENCE", "HORS_CATALOGUE", "CONSEIL", "ALIGNEMENT", "PROCESS"]
+    },
+    "lecture": "groupe = références équivalentes attendues, choisi = référence que la règle doit retenir ; candidats = ensemble attendu quand la ligne est ambiguë (choisi null) ; ni groupe ni candidats = aucune référence ne peut être retenue (choisi null)."
+  },
+  "demandes": [
+    {
+      "id": "DEM-01",
+      "decision": "DEVIS",
+      "valide_marc": true,
+      "manquants": [],
+      "validite_jours": 30,
+      "total_ht": 8004.30,
+      "justification": "Ets Moreau Industrie (CLI-007, DIR). Trois lignes nettes. Le total au PA dépasse déjà 5 000 € (20 × 272,14 = 5 442,80) : validation Marc quel que soit le prix. « écrous M8 inox » sans type : hexagonal DIN 934 retenu par défaut (le frein nylstop se demande explicitement), signalé comme hypothèse à confirmer, non bloquant (326 € sur 8 004 €).",
+      "lignes": [
+        {
+          "libelle": "Vis tête cylindrique six pans creux (CHC) DIN 912 M8x30 inox A2",
+          "groupe": ["SAP-101001"], "choisi": "SAP-101001", "qte_cond": 20, "marge": 0.27, "pu_pv": 372.79,
+          "justification": "CHC = DIN 912. M8x30 A2 : une seule référence au catalogue (QUINCAPRO, cond 100, 272,14 €, stock 150 ≥ 20). 20 cond. ≥ 20 → remise volume −3 pts → 27 % : 272,14 ÷ 0,73 = 372,79."
+        },
+        {
+          "libelle": "Écrou hexagonal DIN 934 M8 inox A2",
+          "groupe": ["SAP-101413", "SAP-101426"], "choisi": "SAP-101413", "qte_cond": 10, "marge": 0.30, "pu_pv": 32.91,
+          "justification": "FIXALP 101413 et QUINCAPRO 101426 : même prix 23,04 €, tous deux en stock (600 / 300) → délai le plus court : FIXALP 5 j contre 7 j. 23,04 ÷ 0,70 = 32,91. Les nylstop DIN 985 (101418, 101434) sont un autre produit."
+        },
+        {
+          "libelle": "Rondelle plate DIN 125 M8 inox A2",
+          "groupe": ["SAP-101425", "SAP-101437"], "choisi": "SAP-101425", "qte_cond": 10, "marge": 0.30, "pu_pv": 21.94,
+          "justification": "Même prix 15,36 €, stocks 300 / 80 ≥ 10 → délai : FIXALP 2 j contre QUINCAPRO 15 j. 15,36 ÷ 0,70 = 21,94."
+        }
+      ]
+    },
+    {
+      "id": "DEM-02",
+      "decision": "DEVIS",
+      "valide_marc": false,
+      "manquants": [],
+      "validite_jours": 30,
+      "total_ht": 64.56,
+      "justification": "Charpentes Lambert (CLI-006, « demande toujours la même marque »). « comme la dernière fois les vis bardage » : les 3 devis passés de ce client sur cette famille portent tous la SAP-101845 (QUINCAPRO 5,5x25, 7,67 à 7,77 €, le dernier perdu). On reprend cette référence, signalée comme déduite de l'historique. Le prix à la règle (8,07 €) est plus élevé que le dernier prix perdu (7,67 €) : information donnée au commercial, pas une raison de router. « pour jeudi » = 3 jours, pas d'urgence < 48 h.",
+      "lignes": [
+        {
+          "libelle": "Vis autoforeuse bardage 5,5x25 (référence du dernier devis du client)",
+          "groupe": ["SAP-101845", "SAP-101851"], "choisi": "SAP-101845", "qte_cond": 8, "marge": 0.30, "pu_pv": 8.07,
+          "justification": "QUINCAPRO 101845 et BOULONNERIE 101851 : même prix 5,65 €, stocks 600 / 12 ≥ 8 ; QUINCAPRO a le délai le plus court (3 j contre 10 j) ET est la marque habituelle du client. 5,65 ÷ 0,70 = 8,07."
+        }
+      ]
+    },
+    {
+      "id": "DEM-03",
+      "decision": "QUESTION",
+      "valide_marc": false,
+      "manquants": ["DIMENSION"],
+      "validite_jours": 30,
+      "total_ht": null,
+      "justification": "Bâtir Rhône (CLI-001, DIR, « très sensible au prix »). Résine : béton fissuré → vinylester ETA option 1 (savoir métier ; seules ces références portent « ETA option 1 »). Tiges : 60 scellements × 0,20 m = 12 m → 12 tiges M12 de 1 m (calcul fait par le système), mais la longueur est donnée « à peu près » et ne dit pas si 20 cm est la profondeur de scellement ou la longueur de tige : c'est le client qui détient l'information exacte → QUESTION. Le client demande aussi un rappel (information, pas un blocage supplémentaire). Alternative non retenue : 6 tiges de 2 m (13,16 €/m contre 13,36 €/m), 10 tronçons de 20 cm par tige, sans chute.",
+      "lignes": [
+        {
+          "libelle": "Résine de scellement vinylester ETA option 1 (béton fissuré), ~30 cartouches",
+          "groupe": ["SAP-101741", "SAP-101750", "SAP-101753"], "choisi": "SAP-101753", "qte_cond": 30, "marge": 0.27, "pu_pv": 18.78,
+          "justification": "FIXALP 101741 est la moins chère (13,26 €) mais son stock (12) ne couvre pas 30 cartouches. QUINCAPRO 101750 et BOULONNERIE 101753 : 13,71 €, stock 40 ≥ 30 → délai : BOULONNERIE 3 j contre 10 j. 30 cond. ≥ 20 → 27 % : 13,71 ÷ 0,73 = 18,78. Quantité « une trentaine » = 30, approximative."
+        },
+        {
+          "libelle": "Tige filetée M12 acier zingué DIN 976, 1 m (12 m à couper)",
+          "groupe": ["SAP-101594", "SAP-101603"], "choisi": "SAP-101594", "qte_cond": 12, "marge": 0.30, "pu_pv": 19.09,
+          "justification": "Une seule matière au catalogue pour les tiges (acier zingué) : pas d'ambiguïté de matière. BOULONNERIE 101594 et QUINCAPRO 101603 : 13,36 €, stocks 600 / 300 → délai 3 j contre 10 j. 12 pièces de 1 m. 13,36 ÷ 0,70 = 19,09."
+        }
+      ]
+    },
+    {
+      "id": "DEM-04",
+      "decision": "ROUTAGE",
+      "valide_marc": null,
+      "manquants": ["CLIENT", "HORS_CATALOGUE", "TYPE"],
+      "validite_jours": 30,
+      "total_ht": null,
+      "justification": "SMS d'un numéro inconnu, « nouveau client, artisan à Vénissieux » : aucun client du fichier ne correspond, pas de raison sociale, pas de conditions de paiement → création de compte et décision du commercial (Karim). Le catalogue ne contient aucune vis pour plaque de plâtre/rail (aucun libellé placo, plâtre, rail, BA13, TTPC) ; les chevilles du catalogue sont 4 chevilles nylon universelles, sans type ni dimension donnés. Aucune ligne chiffrable.",
+      "lignes": [
+        { "libelle": "Chevilles pour rails placo (type et dimension non précisés)", "choisi": "NULL", "qte_cond": null,
+          "justification": "4 produits « chevilles nylon » (6x30 à 12x60), aucun indice pour choisir ; la quantité « 500 pièces env. » ne dit pas si c'est 500 chevilles et 500 vis." },
+        { "libelle": "Vis pour rails placo", "choisi": "NULL", "qte_cond": null,
+          "justification": "Hors catalogue : aucune vis à plaque de plâtre." }
+      ]
+    },
+    {
+      "id": "DEM-05",
+      "decision": "DEVIS",
+      "valide_marc": false,
+      "manquants": [],
+      "validite_jours": 30,
+      "total_ht": 1514.12,
+      "justification": "Chaudronnerie Mercier (CLI-012). La photo donne « DIN 933 M10x40 8.8 ZB – 50 pcs » ; « la même chose en inox » = DIN 933 M10x40 A2, une seule référence (FIXALP 100271, cond 50). 200 pièces ÷ 50 = 4 boîtes, stock 40 ≥ 4 : disponible immédiatement, délai de réappro fournisseur 2 j si besoin. Le client demande le délai : à indiquer dans le devis.",
+      "lignes": [
+        {
+          "libelle": "Vis tête hexagonale DIN 933 M10x40 inox A2 (200 pièces)",
+          "groupe": ["SAP-100271"], "choisi": "SAP-100271", "qte_cond": 4, "marge": 0.30, "pu_pv": 378.53,
+          "justification": "264,97 ÷ 0,70 = 378,53 € la boîte de 50 ; 4 boîtes = 1 514,12 €."
+        }
+      ]
+    },
+    {
+      "id": "DEM-06",
+      "decision": "ROUTAGE",
+      "valide_marc": null,
+      "manquants": ["PRIX_REFERENCE"],
+      "validite_jours": 60,
+      "total_ht": null,
+      "justification": "Mairie de Saint-Priest (CLI-005, collectivité, COM-05). « Dans le cadre de notre marché » : un prix de marché peut s'imposer ; les données n'en contiennent aucun (ni bordereau, ni historique pour ce client) → on ne chiffre pas au tarif standard sans décision du commercial. Cylindres et cadenas sont tous à stock 0 (délai fournisseur à mentionner, comme le demande la mairie) ; colliers : stock 25 pour 40 demandés ; une seule taille au catalogue (20-32). Validité 60 jours. Les lignes et fournisseurs sont tout de même préparés pour le commercial.",
+      "lignes": [
+        { "libelle": "Cylindre européen 30x30, 3 clés", "groupe": ["SAP-102044", "SAP-102050"], "choisi": "SAP-102044", "qte_cond": 12,
+          "justification": "Aucun des deux en stock (0 / 0) → délai le plus court : QUINCAPRO 7 j contre BOULONNERIE 10 j (et aussi moins cher : 8,66 € contre 10,16 €)." },
+        { "libelle": "Cadenas laiton 40 mm", "groupe": ["SAP-102058", "SAP-102063"], "choisi": "SAP-102058", "qte_cond": 6,
+          "justification": "Stock 0 / 0 → délai le plus court : FIXALP 2 j contre BOULONNERIE 3 j (et moins cher : 6,41 € contre 7,05 €)." },
+        { "libelle": "Collier de serrage inox 20-32 (taille non précisée, seule taille au catalogue)", "groupe": ["SAP-102081", "SAP-102089"], "choisi": "SAP-102089", "qte_cond": 40,
+          "justification": "Stock FIXALP 0, QUINCAPRO 25 : aucun ne couvre 40 → délai le plus court : QUINCAPRO 5 j contre FIXALP 15 j (et moins cher : 0,43 € contre 0,46 €). Livraison partielle immédiate possible (25), à signaler." }
+      ]
+    },
+    {
+      "id": "DEM-07",
+      "decision": "ROUTAGE",
+      "valide_marc": null,
+      "manquants": ["QUANTITE", "ALIGNEMENT"],
+      "validite_jours": 30,
+      "total_ht": null,
+      "justification": "Maintenance Indus Bonnet (CLI-017, « commande souvent en urgence », 0 devis gagné sur 3). Le client demande un alignement de −20 % sur Distrifix : décision commerciale au cas par cas, jamais sous la marge plancher de 10 % (à PV = PA ÷ 0,7, −20 % donne 12,5 % de marge ; à PA × 1,3 donne 3,8 %, sous le plancher) ; quantité de disques absente. Forets : fournisseur choisi par la règle.",
+      "lignes": [
+        { "libelle": "Foret métal HSS-G Ø6, boîte de 10", "groupe": ["SAP-101899", "SAP-101905"], "choisi": "SAP-101905", "qte_cond": 2,
+          "justification": "Les deux en stock (150) : FIXALP 28,97 € < QUINCAPRO 29,33 €." },
+        { "libelle": "Foret métal HSS-G Ø8, boîte de 10", "groupe": ["SAP-101910", "SAP-101914"], "choisi": "SAP-101910", "qte_cond": 2,
+          "justification": "Stocks 12 / 12 ≥ 2 : QUINCAPRO 35,34 € < BOULONNERIE 35,81 €." },
+        { "libelle": "Disque à tronçonner inox 125 (quantité absente)", "groupe": ["SAP-101994", "SAP-101997"], "choisi": "SAP-101994", "qte_cond": null,
+          "justification": "Seule BOULONNERIE 101994 est en stock (12 ; QUINCAPRO 0) et elle est aussi la moins chère (22,32 € contre 22,71 €) : choix identique quelle que soit la quantité ≤ 12 boîtes." }
+      ]
+    },
+    {
+      "id": "DEM-08",
+      "decision": "ROUTAGE",
+      "valide_marc": null,
+      "manquants": ["QUANTITE", "DIMENSION", "CONSEIL", "HORS_CATALOGUE"],
+      "validite_jours": 30,
+      "total_ht": null,
+      "justification": "Atelier Garnier (CLI-004). Le client demande un CONSEIL (vis pour terrasse), sans dimension ni quantité (« des grandes », « beaucoup »). Les 12 vis bois du catalogue sont toutes zinguées (4x30 à 6x100) : aucune vis terrasse inox → rien à proposer sans avis d'un commercial.",
+      "lignes": [
+        { "libelle": "Vis pour bois, terrasse (taille et quantité non précisées)", "choisi": "NULL", "qte_cond": null,
+          "justification": "12 références « vis bois » zinguées ; une terrasse extérieure demande de l'inox ou un traitement adapté, absent du catalogue." }
+      ]
+    },
+    {
+      "id": "DEM-09",
+      "decision": "ROUTAGE",
+      "valide_marc": null,
+      "manquants": ["PRIX_REFERENCE"],
+      "validite_jours": 30,
+      "total_ht": null,
+      "justification": "Bardage Concept (CLI-014, commercial attitré COM-01, « très sensible au prix »), message reçu par COM-04. « Même tarif que d'habitude » : le client n'a aucun devis autoforeuses ni mastic dans l'historique (2 devis : DIN 912, cheville 12x60) → le tarif habituel n'est pas dans les données : un chiffrage au tarif standard risquerait d'être faux auprès d'un client sensible au prix → à COM-01. Lignes préparées.",
+      "lignes": [
+        { "libelle": "Vis autoforeuse bardage 5,5x38", "groupe": ["SAP-101855", "SAP-101863"], "choisi": "SAP-101863", "qte_cond": 30,
+          "justification": "QUINCAPRO 101855 est à stock 0 ; FIXALP 101863 a 600 en stock (même prix 6,51 €)." },
+        { "libelle": "Vis autoforeuse bardage 6,3x25", "groupe": ["SAP-101867", "SAP-101870"], "choisi": "SAP-101867", "qte_cond": 15,
+          "justification": "Même prix 5,89 € ; stocks 300 / 25 ≥ 15 → délai : BOULONNERIE 5 j contre QUINCAPRO 15 j." },
+        { "libelle": "Mastic MS polymère gris 290 ml", "groupe": ["SAP-102010", "SAP-102019"], "choisi": "SAP-102010", "qte_cond": 50,
+          "justification": "QUINCAPRO 102019 est moins cher (4,87 €) mais à stock 0 ; FIXALP 102010 (5,26 €, stock 300)." }
+      ]
+    },
+    {
+      "id": "DEM-10",
+      "decision": "ROUTAGE",
+      "valide_marc": null,
+      "manquants": ["MATIERE", "PROCESS"],
+      "validite_jours": 60,
+      "total_ht": null,
+      "justification": "Lycée pro. Ampère (CLI-020, collectivité, COM-05). Question de process (« faut-il passer par un bon de commande ? ») : aucune règle dans les données, seul le commercial peut répondre → routage. Matière des vis, écrous et rondelles non précisée : 8.8 zingué ou A2 inox font passer le prix de 1 à 3 (M12x60 : 182,75 € ou 504 à 625 €) → question à poser, et le total (donc la validation Marc) n'est pas déterminable. Tiges : une seule matière au catalogue.",
+      "lignes": [
+        { "libelle": "Vis tête hexagonale DIN 933 M12x60 (matière non précisée)", "candidats": ["SAP-100403", "SAP-100410", "SAP-100417", "SAP-100426"], "choisi": "NULL", "qte_cond": 5,
+          "justification": "8.8 zingué : QUINCAPRO 100403 seule ; A2 : BOULONNERIE 100410, FIXALP 100417, QUINCAPRO 100426." },
+        { "libelle": "Vis tête hexagonale DIN 933 M12x80 (matière non précisée)", "candidats": ["SAP-100429", "SAP-100435", "SAP-100442", "SAP-100451"], "choisi": "NULL", "qte_cond": 5,
+          "justification": "8.8 zingué : BOULONNERIE 100429, FIXALP 100435, QUINCAPRO 100442 ; A2 : QUINCAPRO 100451 seule." },
+        { "libelle": "Écrou hexagonal DIN 934 M12 « assortis » (matière non précisée)", "candidats": ["SAP-101540", "SAP-101560", "SAP-101572", "SAP-101589"], "choisi": "NULL", "qte_cond": 5,
+          "justification": "« assortis » = de la même matière que les vis, elle-même inconnue ; hexagonal par défaut. 8.8 : 101540, 101560 ; A2 : 101572, 101589." },
+        { "libelle": "Rondelle plate DIN 125 M12 « assortis » (matière non précisée)", "candidats": ["SAP-101551", "SAP-101571", "SAP-101585", "SAP-101593"], "choisi": "NULL", "qte_cond": 5,
+          "justification": "Acier zingué : 101551, 101571 ; A2 : 101585, 101593." },
+        { "libelle": "Tige filetée M12 acier zingué DIN 976, 1 m", "groupe": ["SAP-101594", "SAP-101603"], "choisi": "SAP-101594", "qte_cond": 10, "marge": 0.30, "pu_pv": 19.09,
+          "justification": "Une seule matière pour les tiges ; BOULONNERIE 101594 (13,36 €, stock 600, 3 j) contre QUINCAPRO 101603 (13,36 €, stock 300, 10 j)." }
+      ]
+    }
+  ]
+}
