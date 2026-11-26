@@ -1,0 +1,52 @@
+[
+ {
+  "Règle": "Marge cible moyenne",
+  "Valeur": "30%",
+  "Commentaire": "Sur le prix d'achat fournisseur, toutes familles confondues"
+ },
+ {
+  "Règle": "Fourchette de marge habituelle",
+  "Valeur": "10% à 50%",
+  "Commentaire": "Selon la relation client, le volume et l'urgence"
+ },
+ {
+  "Règle": "Marge plancher",
+  "Valeur": "10%",
+  "Commentaire": "Aucun devis sous 10% de marge sans validation du dirigeant"
+ },
+ {
+  "Règle": "Validation dirigeant",
+  "Valeur": "< 15% ou > 5 000 € HT",
+  "Commentaire": "Tout devis sous 15% de marge ou au-dessus de 5 000 € HT est validé par Marc Lefèvre"
+ },
+ {
+  "Règle": "Remise volume indicative",
+  "Valeur": "-3 pts dès 20 cond., -5 pts dès 50 cond.",
+  "Commentaire": "Appliquée sur la marge, à la discrétion du commercial"
+ },
+ {
+  "Règle": "Urgence (< 48 h)",
+  "Valeur": "+3 à +8 pts",
+  "Commentaire": "Majoration possible si livraison express"
+ },
+ {
+  "Règle": "Alignement concurrent",
+  "Valeur": "Au cas par cas",
+  "Commentaire": "Possible si le client est stratégique, jamais sous la marge plancher"
+ },
+ {
+  "Règle": "Validité d'un devis",
+  "Valeur": "30 jours",
+  "Commentaire": "60 jours pour les collectivités (marchés publics)"
+ },
+ {
+  "Règle": "Choix du fournisseur",
+  "Valeur": "Le moins cher en stock",
+  "Commentaire": "Si rupture : délai fournisseur le plus court ; certains clients exigent une marque"
+ },
+ {
+  "Règle": "Délai de réponse actuel",
+  "Valeur": "4 h à 3 jours",
+  "Commentaire": "Objectif du dirigeant : moins d'1 h ouvrée pour 80% des demandes"
+ }
+]

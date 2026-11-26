@@ -1,0 +1,202 @@
+[
+ {
+  "ID client": "CLI-001",
+  "Raison sociale": "Bâtir Rhône SAS",
+  "Segment": "BTP",
+  "Commercial attitré": "DIR",
+  "Ancienneté (ans)": 13,
+  "CA 12 mois (€ HT)": 220000,
+  "Conditions de paiement": "30 j",
+  "Notes commerciales": "Très sensible au prix"
+ },
+ {
+  "ID client": "CLI-002",
+  "Raison sociale": "Constructions Vidal",
+  "Segment": "BTP",
+  "Commercial attitré": "COM-01",
+  "Ancienneté (ans)": 3,
+  "CA 12 mois (€ HT)": 90000,
+  "Conditions de paiement": "Comptant",
+  "Notes commerciales": ""
+ },
+ {
+  "ID client": "CLI-003",
+  "Raison sociale": "Métallerie Dupuis",
+  "Segment": "Industrie",
+  "Commercial attitré": "COM-02",
+  "Ancienneté (ans)": 3,
+  "CA 12 mois (€ HT)": 25000,
+  "Conditions de paiement": "30 j fin de mois",
+  "Notes commerciales": "Commande souvent en urgence"
+ },
+ {
+  "ID client": "CLI-004",
+  "Raison sociale": "Atelier Garnier",
+  "Segment": "Artisan",
+  "Commercial attitré": "COM-03",
+  "Ancienneté (ans)": 13,
+  "CA 12 mois (€ HT)": 18000,
+  "Conditions de paiement": "45 j",
+  "Notes commerciales": "Gros potentiel non exploité"
+ },
+ {
+  "ID client": "CLI-005",
+  "Raison sociale": "Mairie de Saint-Priest (fictive)",
+  "Segment": "Collectivité",
+  "Commercial attitré": "COM-05",
+  "Ancienneté (ans)": 11,
+  "CA 12 mois (€ HT)": 90000,
+  "Conditions de paiement": "Comptant",
+  "Notes commerciales": ""
+ },
+ {
+  "ID client": "CLI-006",
+  "Raison sociale": "Charpentes Lambert",
+  "Segment": "BTP",
+  "Commercial attitré": "COM-01",
+  "Ancienneté (ans)": 1,
+  "CA 12 mois (€ HT)": 12000,
+  "Conditions de paiement": "Comptant",
+  "Notes commerciales": "Demande toujours la même marque"
+ },
+ {
+  "ID client": "CLI-007",
+  "Raison sociale": "Ets Moreau Industrie",
+  "Segment": "Industrie",
+  "Commercial attitré": "DIR",
+  "Ancienneté (ans)": 9,
+  "CA 12 mois (€ HT)": 65000,
+  "Conditions de paiement": "30 j fin de mois",
+  "Notes commerciales": "Très sensible au prix"
+ },
+ {
+  "ID client": "CLI-008",
+  "Raison sociale": "Serrurerie Petit",
+  "Segment": "Artisan",
+  "Commercial attitré": "COM-03",
+  "Ancienneté (ans)": 6,
+  "CA 12 mois (€ HT)": 12000,
+  "Conditions de paiement": "30 j",
+  "Notes commerciales": "Demande toujours la même marque"
+ },
+ {
+  "ID client": "CLI-009",
+  "Raison sociale": "Agencement Roux",
+  "Segment": "Artisan",
+  "Commercial attitré": "COM-03",
+  "Ancienneté (ans)": 18,
+  "CA 12 mois (€ HT)": 220000,
+  "Conditions de paiement": "30 j",
+  "Notes commerciales": ""
+ },
+ {
+  "ID client": "CLI-010",
+  "Raison sociale": "SNC Travaux du Lyonnais",
+  "Segment": "BTP",
+  "Commercial attitré": "COM-01",
+  "Ancienneté (ans)": 3,
+  "CA 12 mois (€ HT)": 8000,
+  "Conditions de paiement": "Comptant",
+  "Notes commerciales": "Paie en retard"
+ },
+ {
+  "ID client": "CLI-011",
+  "Raison sociale": "Menuiserie Faure",
+  "Segment": "Artisan",
+  "Commercial attitré": "COM-03",
+  "Ancienneté (ans)": 11,
+  "CA 12 mois (€ HT)": 12000,
+  "Conditions de paiement": "30 j",
+  "Notes commerciales": ""
+ },
+ {
+  "ID client": "CLI-012",
+  "Raison sociale": "Chaudronnerie Mercier",
+  "Segment": "Industrie",
+  "Commercial attitré": "COM-02",
+  "Ancienneté (ans)": 14,
+  "CA 12 mois (€ HT)": 40000,
+  "Conditions de paiement": "30 j",
+  "Notes commerciales": ""
+ },
+ {
+  "ID client": "CLI-013",
+  "Raison sociale": "Plomberie Blanc & Fils",
+  "Segment": "Artisan",
+  "Commercial attitré": "COM-03",
+  "Ancienneté (ans)": 18,
+  "CA 12 mois (€ HT)": 12000,
+  "Conditions de paiement": "45 j",
+  "Notes commerciales": "Paie en retard"
+ },
+ {
+  "ID client": "CLI-014",
+  "Raison sociale": "Bardage Concept",
+  "Segment": "BTP",
+  "Commercial attitré": "COM-01",
+  "Ancienneté (ans)": 6,
+  "CA 12 mois (€ HT)": 220000,
+  "Conditions de paiement": "30 j",
+  "Notes commerciales": "Très sensible au prix"
+ },
+ {
+  "ID client": "CLI-015",
+  "Raison sociale": "Syndicat des Eaux du Val (fictif)",
+  "Segment": "Collectivité",
+  "Commercial attitré": "COM-05",
+  "Ancienneté (ans)": 9,
+  "CA 12 mois (€ HT)": 18000,
+  "Conditions de paiement": "Comptant",
+  "Notes commerciales": "Commande souvent en urgence"
+ },
+ {
+  "ID client": "CLI-016",
+  "Raison sociale": "Électricité Chevalier",
+  "Segment": "Artisan",
+  "Commercial attitré": "COM-03",
+  "Ancienneté (ans)": 5,
+  "CA 12 mois (€ HT)": 140000,
+  "Conditions de paiement": "30 j fin de mois",
+  "Notes commerciales": "Très sensible au prix"
+ },
+ {
+  "ID client": "CLI-017",
+  "Raison sociale": "Maintenance Indus Bonnet",
+  "Segment": "Industrie",
+  "Commercial attitré": "COM-02",
+  "Ancienneté (ans)": 9,
+  "CA 12 mois (€ HT)": 90000,
+  "Conditions de paiement": "30 j",
+  "Notes commerciales": "Commande souvent en urgence"
+ },
+ {
+  "ID client": "CLI-018",
+  "Raison sociale": "Rénovation Gauthier",
+  "Segment": "Artisan",
+  "Commercial attitré": "COM-03",
+  "Ancienneté (ans)": 3,
+  "CA 12 mois (€ HT)": 140000,
+  "Conditions de paiement": "Comptant",
+  "Notes commerciales": "Commande souvent en urgence"
+ },
+ {
+  "ID client": "CLI-019",
+  "Raison sociale": "Toitures Perrin",
+  "Segment": "BTP",
+  "Commercial attitré": "COM-01",
+  "Ancienneté (ans)": 16,
+  "CA 12 mois (€ HT)": 25000,
+  "Conditions de paiement": "45 j",
+  "Notes commerciales": "Demande toujours la même marque"
+ },
+ {
+  "ID client": "CLI-020",
+  "Raison sociale": "Lycée pro. Ampère (fictif)",
+  "Segment": "Collectivité",
+  "Commercial attitré": "COM-05",
+  "Ancienneté (ans)": 5,
+  "CA 12 mois (€ HT)": 12000,
+  "Conditions de paiement": "Comptant",
+  "Notes commerciales": ""
+ }
+]

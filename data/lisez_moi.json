@@ -1,0 +1,81 @@
+[
+ [
+  "Cas pratique Cadens — Acme Quincaillerie (données fictives)"
+ ],
+ [
+  "Toutes les entreprises, personnes et prix de ce fichier sont fictifs."
+ ],
+ [
+  ""
+ ],
+ [
+  "Onglet",
+  "Contenu"
+ ],
+ [
+  "Catalogue",
+  "Extrait du catalogue SAP d'Acme : concaténation des catalogues de 3 fournisseurs. Un même produit peut apparaître chez plusieurs fournisseurs, avec des libellés et des prix différents. Prix d'achat HT par conditionnement."
+ ],
+ [
+  "Clients",
+  "Les 20 principaux clients d'Acme, leur segment et leur commercial attitré."
+ ],
+ [
+  "Commerciaux",
+  "L'équipe commerciale (5 commerciaux + le dirigeant) et les canaux sur lesquels chacun reçoit des demandes."
+ ],
+ [
+  "Historique devis",
+  "60 devis récents : prix d'achat, prix vendu, marge, issue. La marge est calculée par formule."
+ ],
+ [
+  "Demandes entrantes",
+  "10 demandes de devis réelles et brutes, telles que reçues (email, WhatsApp, SMS…). C'est ton jeu de test."
+ ],
+ [
+  "Règles commerciales",
+  "Les règles de prix et de validation qu'applique Acme aujourd'hui."
+ ],
+ [
+  ""
+ ],
+ [
+  "Dictionnaire — Catalogue"
+ ],
+ [
+  "Réf SAP",
+  "Identifiant article dans SAP (unique)"
+ ],
+ [
+  "Fournisseur",
+  "Fournisseur d'origine"
+ ],
+ [
+  "Réf fournisseur",
+  "Référence chez le fournisseur"
+ ],
+ [
+  "Libellé",
+  "Libellé tel que fourni par le fournisseur (conventions différentes selon le fournisseur)"
+ ],
+ [
+  "Ø / Longueur",
+  "Diamètre et longueur en mm quand pertinent"
+ ],
+ [
+  "Conditionnement",
+  "Nombre d'unités par conditionnement"
+ ],
+ [
+  "Prix achat HT (€)",
+  "Prix d'achat HT du conditionnement"
+ ],
+ [
+  "Stock Acme",
+  "Quantité en stock chez Acme, en conditionnements"
+ ],
+ [
+  "Délai fournisseur (j)",
+  "Délai de réappro en jours ouvrés"
+ ]
+]

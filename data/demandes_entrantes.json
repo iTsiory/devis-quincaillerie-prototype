@@ -1,0 +1,82 @@
+[
+ {
+  "ID": "DEM-01",
+  "Canal de réception": "Email contact@acme-quinca.fr",
+  "Expéditeur": "achats@ets-moreau-indus.fr (Ets Moreau Industrie)",
+  "Reçue le": "2026-11-23 08:12",
+  "Message brut (tel que reçu)": "Bonjour, merci de nous faire une offre pour : 20 boîtes vis CHC M8x30 inox A2, 10 bt écrous M8 inox, 10 bt rondelles M8 inox. Livraison sous 5 jours svp. Cordialement, Service achats",
+  "Pièce jointe": "—"
+ },
+ {
+  "ID": "DEM-02",
+  "Canal de réception": "WhatsApp — Hery Rakoto (COM-01)",
+  "Expéditeur": "+33 6 xx xx xx 41 (Charpentes Lambert)",
+  "Reçue le": "2026-11-23 07:03",
+  "Message brut (tel que reçu)": "salut hery comme la derniere fois les vis bardage mais 8 boites cette fois. tu me fais le prix ? c pour jeudi",
+  "Pièce jointe": "—"
+ },
+ {
+  "ID": "DEM-03",
+  "Canal de réception": "WhatsApp — Marc Lefèvre (DIR)",
+  "Expéditeur": "Bâtir Rhône SAS — conducteur de travaux",
+  "Reçue le": "2026-11-23 09:40",
+  "Message brut (tel que reçu)": "[Note vocale transcrite] Marc c'est Didier de Bâtir Rhône, il me faudrait de la résine pour scellement de tiges filetées dans du béton fissuré, une trentaine de cartouches, et les tiges en 12 qui vont avec, je sais pas combien il en faut, on fait 60 scellements, longueur 20 cm à peu près. Tu me rappelles ?",
+  "Pièce jointe": "—"
+ },
+ {
+  "ID": "DEM-04",
+  "Canal de réception": "SMS — Karim Benali (COM-03)",
+  "Expéditeur": "06 xx xx xx 18 (numéro inconnu)",
+  "Reçue le": "2026-11-23 10:05",
+  "Message brut (tel que reçu)": "Bjr c'est pour un devis de chevilles + vis pour fixer des rails placo, 500 pièces env. Je suis nouveau client, artisan à Vénissieux. Merci",
+  "Pièce jointe": "—"
+ },
+ {
+  "ID": "DEM-05",
+  "Canal de réception": "Email direct — Sophie Morel (COM-02)",
+  "Expéditeur": "Chaudronnerie Mercier",
+  "Reçue le": "2026-11-23 10:30",
+  "Message brut (tel que reçu)": "Sophie, voir photo jointe, il me faut la même chose en 200 pièces, en inox cette fois. Merci de me donner aussi le délai.",
+  "Pièce jointe": "Photo d'une étiquette de boîte : « DIN 933 M10x40 8.8 ZB – 50 pcs »"
+ },
+ {
+  "ID": "DEM-06",
+  "Canal de réception": "Email contact@acme-quinca.fr",
+  "Expéditeur": "Mairie de Saint-Priest (fictive) — services techniques",
+  "Reçue le": "2026-11-23 11:02",
+  "Message brut (tel que reçu)": "Dans le cadre de notre marché, merci de chiffrer : 12 cylindres européens 30x30, 6 cadenas laiton 40mm, 40 colliers inox. Le devis doit mentionner le délai et être valable 60 jours. Pièce jointe : bon de demande n°2026-118.",
+  "Pièce jointe": "PDF « Bon de demande 2026-118 » (reprend les mêmes lignes)"
+ },
+ {
+  "ID": "DEM-07",
+  "Canal de réception": "WhatsApp — Sophie Morel (COM-02)",
+  "Expéditeur": "Maintenance Indus Bonnet",
+  "Reçue le": "2026-11-23 13:15",
+  "Message brut (tel que reçu)": "Hello Sophie, besoin urgent forets métal 6 et 8 (2 boites chaque) + disques inox 125. Chez Distrifix ils me font les disques 20% moins cher, tu peux t'aligner ?",
+  "Pièce jointe": "—"
+ },
+ {
+  "ID": "DEM-08",
+  "Canal de réception": "Email contact@acme-quinca.fr",
+  "Expéditeur": "Atelier Garnier",
+  "Reçue le": "2026-11-23 14:48",
+  "Message brut (tel que reçu)": "Bonjour, je voudrais des vis pour du bois, des grandes, pour une terrasse. Il m'en faut beaucoup. Pouvez-vous me conseiller et me faire un prix ?",
+  "Pièce jointe": "—"
+ },
+ {
+  "ID": "DEM-09",
+  "Canal de réception": "Email direct — Julie Fontaine (COM-04)",
+  "Expéditeur": "Bardage Concept",
+  "Reçue le": "2026-11-23 15:20",
+  "Message brut (tel que reçu)": "Julie, pour le chantier Gerland : 30 bt autoforeuses 5,5x38 + 15 bt 6,3x25, 50 cartouches MS polymère gris. Même tarif que d'habitude stp. Liste jointe en Excel.",
+  "Pièce jointe": "Excel joint : 3 lignes, mêmes produits"
+ },
+ {
+  "ID": "DEM-10",
+  "Canal de réception": "SMS — Thomas Girard (COM-05)",
+  "Expéditeur": "Lycée pro. Ampère (fictif)",
+  "Reçue le": "2026-11-23 16:40",
+  "Message brut (tel que reçu)": "Bonjour M. Girard, pour l'atelier : vis tête hexa M12 x 60 et M12 x 80, écrous et rondelles assortis, 5 boîtes de chaque, + 10 tiges filetées M12 de 1 m. Faut-il passer par un bon de commande ?",
+  "Pièce jointe": "—"
+ }
+]

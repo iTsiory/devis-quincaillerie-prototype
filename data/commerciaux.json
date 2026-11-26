@@ -1,0 +1,50 @@
+[
+ {
+  "Code": "COM-01",
+  "Nom": "Hery Rakoto",
+  "Rôle": "Commercial terrain — BTP",
+  "Mobile (fictif)": "06 12 34 56 01",
+  "Email": "h.rakoto@acme-quinca.fr",
+  "Canaux de réception des demandes": "WhatsApp perso, SMS, email"
+ },
+ {
+  "Code": "COM-02",
+  "Nom": "Sophie Morel",
+  "Rôle": "Commerciale terrain — Industrie",
+  "Mobile (fictif)": "06 12 34 56 02",
+  "Email": "s.morel@acme-quinca.fr",
+  "Canaux de réception des demandes": "WhatsApp perso, email"
+ },
+ {
+  "Code": "COM-03",
+  "Nom": "Karim Benali",
+  "Rôle": "Commercial terrain — Artisans",
+  "Mobile (fictif)": "06 12 34 56 03",
+  "Email": "k.benali@acme-quinca.fr",
+  "Canaux de réception des demandes": "SMS, WhatsApp perso"
+ },
+ {
+  "Code": "COM-04",
+  "Nom": "Julie Fontaine",
+  "Rôle": "Sédentaire — comptoir & téléphone",
+  "Mobile (fictif)": "04 78 00 00 10",
+  "Email": "j.fontaine@acme-quinca.fr",
+  "Canaux de réception des demandes": "Email, téléphone"
+ },
+ {
+  "Code": "COM-05",
+  "Nom": "Thomas Girard",
+  "Rôle": "Commercial terrain — Collectivités",
+  "Mobile (fictif)": "06 12 34 56 05",
+  "Email": "t.girard@acme-quinca.fr",
+  "Canaux de réception des demandes": "Email, SMS"
+ },
+ {
+  "Code": "DIR",
+  "Nom": "Marc Lefèvre",
+  "Rôle": "Dirigeant",
+  "Mobile (fictif)": "06 12 34 56 99",
+  "Email": "m.lefevre@acme-quinca.fr",
+  "Canaux de réception des demandes": "WhatsApp perso, email — gros comptes historiques"
+ }
+]
