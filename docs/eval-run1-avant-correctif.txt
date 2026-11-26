@@ -1,0 +1,38 @@
+Éval du prototype contre data/attendu.json (10 demandes)
+
+Demande | Décision att. | Décision obt. | Manquants att.                            | Manquants obt.                            | Marc a/o    | Total a/o       | Lignes ok | Tout juste
+--------+---------------+---------------+-------------------------------------------+-------------------------------------------+-------------+-----------------+-----------+-----------
+DEM-01  | DEVIS         | DEVIS         | ∅                                         | ∅                                         | true/true   | 8004.3/8004.3   | 3/3       | OK        
+DEM-02  | DEVIS         | DEVIS         | ∅                                         | ∅                                         | false/false | 64.56/64.56     | 1/1       | OK        
+DEM-03  | QUESTION      | QUESTION      | DIMENSION                                 | DIMENSION                                 | false/false | ∅/∅             | 2/2       | OK        
+DEM-04  | ROUTAGE       | ROUTAGE       | CLIENT+HORS_CATALOGUE+TYPE                | HORS_CATALOGUE+TYPE+QUANTITE+CLIENT       | ∅/∅         | ∅/∅             | 2/2       | FAUX      
+DEM-05  | DEVIS         | DEVIS         | ∅                                         | ∅                                         | false/false | 1514.12/1514.12 | 1/1       | OK        
+DEM-06  | ROUTAGE       | ROUTAGE       | PRIX_REFERENCE                            | PRIX_REFERENCE                            | ∅/∅         | ∅/∅             | 3/3       | OK        
+DEM-07  | ROUTAGE       | ROUTAGE       | QUANTITE+ALIGNEMENT                       | QUANTITE+ALIGNEMENT                       | ∅/∅         | ∅/∅             | 3/3       | OK        
+DEM-08  | ROUTAGE       | ROUTAGE       | QUANTITE+DIMENSION+CONSEIL+HORS_CATALOGUE | DIMENSION+HORS_CATALOGUE+QUANTITE+CONSEIL | ∅/∅         | ∅/∅             | 0/1       | FAUX      
+DEM-09  | ROUTAGE       | ROUTAGE       | PRIX_REFERENCE                            | PRIX_REFERENCE                            | ∅/∅         | ∅/∅             | 3/3       | OK        
+DEM-10  | ROUTAGE       | ROUTAGE       | MATIERE+PROCESS                           | MATIERE+PROCESS                           | ∅/∅         | ∅/∅             | 1/5       | FAUX      
+
+Taux globaux
+  lignes : références (groupe / candidats)                                       23/24 = 96 %
+  lignes : référence choisie                                                     23/24 = 96 %
+  lignes : quantité en conditionnements                                          19/24 = 79 %
+  lignes : marge et prix de vente unitaire                                        8/8  = 100 %
+  demandes : décision                                                            10/10 = 100 %
+  demandes : manquants exacts                                                     9/10 = 90 %
+  demandes : drapeau validation Marc                                             10/10 = 100 %
+  demandes : total HT                                                            10/10 = 100 %
+  demandes : validité                                                            10/10 = 100 %
+  demandes : même nombre de lignes                                               10/10 = 100 %
+  demandes : TOUT juste (décision, manquants, Marc, total, validité, lignes)      7/10 = 70 %
+  étiquettes « manquants » : précision 93 % (14/15), rappel 100 % (14/14)
+
+Échecs (6)
+  ✗ DEM-04 manquants : attendu CLIENT+HORS_CATALOGUE+TYPE | obtenu HORS_CATALOGUE+TYPE+QUANTITE+CLIENT
+  ✗ DEM-08 ligne « Vis pour bois, terrasse (taille et quantité non précisées) » : attendu groupe/cand ∅ choisi NULL qté ∅ | obtenu ∅ choisi ∅ qté ∅
+  ✗ DEM-10 ligne « Vis tête hexagonale DIN 933 M12x60 (matière non précisée) » : attendu groupe/cand SAP-100403,SAP-100410,SAP-100417,SAP-100426 choisi NULL qté 5 | obtenu SAP-100403,SAP-100410,SAP-100417,SAP-100426 choisi ∅ qté ∅
+  ✗ DEM-10 ligne « Vis tête hexagonale DIN 933 M12x80 (matière non précisée) » : attendu groupe/cand SAP-100429,SAP-100435,SAP-100442,SAP-100451 choisi NULL qté 5 | obtenu SAP-100429,SAP-100435,SAP-100442,SAP-100451 choisi ∅ qté ∅
+  ✗ DEM-10 ligne « Écrou hexagonal DIN 934 M12 « assortis » (matière non précisée) » : attendu groupe/cand SAP-101540,SAP-101560,SAP-101572,SAP-101589 choisi NULL qté 5 | obtenu SAP-101540,SAP-101560,SAP-101572,SAP-101589 choisi ∅ qté ∅
+  ✗ DEM-10 ligne « Rondelle plate DIN 125 M12 « assortis » (matière non précisée) » : attendu groupe/cand SAP-101551,SAP-101571,SAP-101585,SAP-101593 choisi NULL qté 5 | obtenu SAP-101551,SAP-101571,SAP-101585,SAP-101593 choisi ∅ qté ∅
+
+Rappel : 10 demandes seulement, règles écrites en lisant ces mêmes 10 demandes — ces taux mesurent la fidélité aux cas vus, pas la performance sur des demandes nouvelles.
