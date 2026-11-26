@@ -4,11 +4,12 @@ Challenge traité : **la correspondance demande → référence(s) du catalogue*
 
 ## Lancer
 
-Node ≥ 24 (testé sur 26.5, exécution TypeScript native), **zéro dépendance, pas de clé d'API, pas de réseau**.
+Node ≥ 24 (testé sur 26.5, exécution TypeScript native). **Aucune dépendance à l'exécution**, pas de clé d'API, pas de réseau ; `typescript` et `@types/node` ne sont que des devDependencies (`npm install` avant `npm run typecheck`).
 
 ```sh
 npm start              # les 10 demandes, analyse détaillée
 npm start -- DEM-03    # une seule demande (option --json pour la sortie brute)
+npm run typecheck      # tsc --noEmit, mode strict
 npm test               # tests unitaires (node:test)
 npm run eval           # mesure contre data/attendu.json
 ```
@@ -58,4 +59,13 @@ Les règles ont été écrites **en lisant ces mêmes 10 demandes** (lexique, cl
 - Pas de lecture des pièces jointes (photos) : seule une transcription d'étiquette entre « » est lue.
 - Pas de prix de marché ni de prix de référence (marché public, « même tarif ») : routage humain.
 - Pas d'envoi, pas de connexion au SAP, pas de base : tout vient des JSON de `data/`.
-- Adaptateur LLM (`src/llm.ts`) non testé en conditions réelles. Vérification de types `tsc` non exécutée (aucune dépendance installée).
+- Adaptateur LLM (`src/llm.ts`) non testé en conditions réelles.
+
+## Non vérifié
+
+- Adaptateur LLM jamais exécuté (seulement vérifié par `tsc`).
+- Aucun test sur des demandes inconnues ; généralisation inconnue.
+- Pièces jointes, prix de marché et prix de référence : hors périmètre.
+- Hypothèses de prix à valider avec le métier.
+
+**Vérifié** : `npm run typecheck` (TypeScript 7.0.2, `strict`, 14 fichiers `src/` et `test/`) : **0 erreur** ; 17/17 tests ; eval 8/10, identique avant et après l'ajout du typecheck.

@@ -4,11 +4,17 @@
   "private": true,
   "type": "module",
   "description": "Cas pratique Acme : correspondance demande -> références SAP, choix du fournisseur, brouillon de devis ou question",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "node src/cli.ts",
     "eval": "node src/eval.ts",
     "test": "node --test \"test/*.test.ts\"",
-    "typecheck": "echo 'typecheck facultatif : npx -p typescript tsc --noEmit (non installé par défaut, aucune dépendance)'"
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }
