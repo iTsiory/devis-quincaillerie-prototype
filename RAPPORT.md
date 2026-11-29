@@ -33,12 +33,12 @@ Voir `README.md`. Texte brut → lignes → candidats scorés → groupes d'équ
 **Risque de sur-ajustement : les règles ont été écrites en lisant ces 10 demandes ; 80 % ne dit rien de la performance sur des demandes nouvelles.**
 
 ## 5. Tests
-`npm test` : **17 tests, 17 réussis, 0 échec** (normalisation, quantités, dimensions, matière, clés canoniques, choix fournisseur, prix, validation Marc). Exécutés dans le Terminal du Mac (journal `docs/execution-terminal-tests-eval.log`, `EXIT=0`). Terminal n'est pas passé au premier plan ; état `RUNNING`, aucun `RELAUNCHED` ; fenêtre fermée toute seule (`CLOSED`).
+`npm test` : **17 tests, 17 réussis, 0 échec** (normalisation, quantités, dimensions, matière, clés canoniques, choix fournisseur, prix, validation Marc). Code de sortie 0.
 
 ## 5 bis. Typecheck (ajouté après coup)
-`typescript` 7.0.2 et `@types/node` en devDependencies, `npm run typecheck` = `tsc --noEmit` (tsconfig `strict`, `erasableSyntaxOnly`, 14 fichiers `src/` + `test/`). Résultat : **0 erreur de types, 0 corrigée** : aucun code modifié. Contrôle que le typecheck détecte bien : une erreur volontaire (`const bad: number = "x"`) dans un fichier temporaire a été signalée (TS2322) puis supprimée. Après installation, `npm run typecheck`, `npm test` (17/17) et `npm run eval` (8/10, tableau identique à la lettre à la mesure précédente, comparé par `diff`) ont tourné dans le Terminal du Mac, `EXIT=0` (`docs/execution-terminal-typecheck-tests-eval.log`).
+`typescript` 7.0.2 et `@types/node` en devDependencies, `npm run typecheck` = `tsc --noEmit` (tsconfig `strict`, `erasableSyntaxOnly`, 14 fichiers `src/` + `test/`). Résultat : **0 erreur de types, 0 corrigée** : aucun code modifié. Contrôle que le typecheck détecte bien : une erreur volontaire (`const bad: number = "x"`) dans un fichier temporaire a été signalée (TS2322) puis supprimée. Après installation, `npm run typecheck`, `npm test` (17/17) et `npm run eval` (8/10, tableau identique à la lettre à la mesure précédente, comparé par `diff`) se terminent avec le code de sortie 0.
 
-## 6. Commits (locaux, aucun remote, aucun push)
+## 6. Étapes (voir `git log`)
 - a7b4d23 Étape 1 : export JSON et vérification de la note
 - 3f467d2 Vérité terrain des 10 demandes, écrite avant le matcher
 - c226561 Étape 2 : prototype TypeScript

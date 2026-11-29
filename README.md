@@ -4,14 +4,22 @@ Challenge traité : **la correspondance demande → référence(s) du catalogue*
 
 ## Lancer
 
-Node ≥ 24 (testé sur 26.5, exécution TypeScript native). **Aucune dépendance à l'exécution**, pas de clé d'API, pas de réseau ; `typescript` et `@types/node` ne sont que des devDependencies (`npm install` avant `npm run typecheck`).
+Prérequis : **Node ≥ 24** (testé sur 26.5 ; Node exécute le TypeScript directement, sans compilation). Pas de clé d'API ; **aucune dépendance à l'exécution**. Seule l'installation télécharge les deux dépendances de développement (`typescript`, `@types/node`), utilisées par le typecheck.
+
+Après avoir cloné le dépôt, depuis sa racine :
+
+```sh
+npm ci                 # 1. installation
+npm test               # 2. tests unitaires (node:test)
+npm run eval           # 3. mesure contre data/attendu.json
+```
+
+Autres commandes :
 
 ```sh
 npm start              # les 10 demandes, analyse détaillée
 npm start -- DEM-03    # une seule demande (option --json pour la sortie brute)
 npm run typecheck      # tsc --noEmit, mode strict
-npm test               # tests unitaires (node:test)
-npm run eval           # mesure contre data/attendu.json
 ```
 
 ## Ce que ça fait
@@ -44,7 +52,7 @@ Vérité terrain `data/attendu.json`, écrite **avant** le matcher (commit 3f467
 | Marge et PV unitaire | — | 8/8 |
 | Total HT, drapeau Marc, validité | — | 10/10 |
 
-Entre les deux mesures, **un seul correctif**, un oubli réel : « 5 boîtes de chaque » (DEM-10) donne 5 conditionnements même quand la référence reste ambiguë. Le journal de la 1re mesure est conservé dans le rapport.
+Entre les deux mesures, **un seul correctif**, un oubli réel : « 5 boîtes de chaque » (DEM-10) donne 5 conditionnements même quand la référence reste ambiguë. La sortie de la 1re mesure est conservée dans `docs/eval-run1-avant-correctif.txt`.
 
 **Deux échecs laissés tels quels** (désaccords de convention, pas des bugs évidents) :
 - DEM-04 : le prototype ajoute QUANTITE (« 500 pièces env. » vaut pour deux lignes sans répartition) ; la vérité terrain ne la liste pas.
